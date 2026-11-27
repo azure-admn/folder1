@@ -1,0 +1,29 @@
+marketplace/
+│
+├── server.js
+├── package.json
+├── .env
+├── .gitignore
+│
+├── config/
+│   └── db.js
+│
+├── models/
+│   ├── User.js
+│   ├── Product.js
+│   └── Order.js
+│
+├── middleware/
+│   └── auth.js
+│
+├── routes/
+│   ├── auth.js
+│   ├── products.js
+│   ├── orders.js
+│   ├── payments.js
+│   └── admin.js
+│
+└── public/
+    ├── index.html
+    ├── style.css
+    └── app.js
