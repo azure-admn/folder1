@@ -1,0 +1,66 @@
+Add this button to the navbar in index.html so the admin dashboard is accessible:
+
+<button onclick="showAdmin()">Admin</button>
+9. Important admin dashboard correction
+The admin needs to see products that have not yet been approved. Add this endpoint to server.js, before the error-handling section.
+
+Admin product management API
+
+javascript
+
+app.get(
+    "/api/admin/products",
+    protect,
+    authorize("admin"),
+    async (req, res) => {
+        const products = await Product.find()
+            .populate("seller", "name storeName email")
+            .sort({ createdAt: -1 })
+            .limit(500);
+
+        res.json(products);
+    }
+);
+In public/app.js, change:
+
+
+javascript
+api("/products")
+to:
+
+
+javascript
+api("/admin/products")
+inside the Promise.all() in showAdmin().
+
+Also change the product display section to:
+
+
+javascript
+document.getElementById("pendingProducts").innerHTML =
+    products.filter(p => !p.isApproved).map(p => `
+        <div class="item">
+            ${escapeHTML(p.name)} — ₹${p.price}
+            <button onclick="approveProduct('${p._id}', true)">
+                Approve
+            </button>
+            <button onclick="approveProduct('${p._id}', false)">
+                Reject
+            </button>
+        </div>
+    `).join("") || "No pending products.";
+10. Start your website
+Open the terminal in the project folder.
+
+Start the backend:
+
+
+bash
+npm run dev
+If everything works, you should see:
+
+
+text
+MongoDB connected successfully
+Initial admin account created
+Marketplace running on port 5000
